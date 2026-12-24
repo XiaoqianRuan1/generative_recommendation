@@ -1,7 +1,6 @@
-# Overwritting configs
 metadata: sentence
-lr: 0.003             # Overwrite learning rate
-weight_decay: 0.05    # Overwrite weight decay
+lr: 0.003             
+weight_decay: 0.05    
 
 tokenizer_name: MultiHeadVQVAE
 
