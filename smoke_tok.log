@@ -1,154 +1,0 @@
-/u/xruan3/envs/llada-rec/lib/python3.11/site-packages/accelerate/accelerator.py:530: UserWarning: `log_with=tensorboard` was passed but no supported trackers are currently installed.
-  warnings.warn(f"`log_with={log_with}` was passed but no supported trackers are currently installed.")
-INFO:root:dataset: AmazonReviews2023
-INFO:root:model: TokenModel
-INFO:root:num_proc: 1
-INFO:root:cache_dir: smoke_cache/
-INFO:root:log_dir: logs/
-INFO:root:base_result_dir: smoke_output/
-INFO:root:tensorboard_log_dir: tensorboard/
-INFO:root:ckpt_dir: ckpts/
-INFO:root:run_id: genrec_default
-INFO:root:rand_seed: 2024
-INFO:root:reproducibility: True
-INFO:root:run_time: smoke_sid
-INFO:root:max_users: 1000000
-INFO:root:train_batch_size: 256
-INFO:root:eval_batch_size: 32
-INFO:root:test_batch_size: 32
-INFO:root:lr: 0.0003
-INFO:root:weight_decay: 0.0
-INFO:root:warmup_ratio: 0.1
-INFO:root:steps: None
-INFO:root:epochs: 5
-INFO:root:max_grad_norm: 1.0
-INFO:root:eval_interval: 1
-INFO:root:patience: 20
-INFO:root:val_topk: [1]
-INFO:root:val_metric: ndcg@1
-INFO:root:topk: [1, 5, 10]
-INFO:root:metrics: ['ndcg', 'recall']
-INFO:root:category: Industrial_and_Scientific
-INFO:root:metadata: sentence
-INFO:root:split: last_out
-INFO:root:kcore: 5core
-INFO:root:max_item_seq_len: 20
-INFO:root:sid_modality: text_image
-INFO:root:visual_feat_tag: fake-g2
-INFO:root:vqvae_epoch: 2
-INFO:root:vqvae_verbose: 1
-INFO:root:kmeans_iters: 5
-INFO:root:run_local_time: Dec-18-2026_23-53
-INFO:root:tokenizer_name: MultiHeadVQVAE
-INFO:root:device: cpu
-INFO:root:use_ddp: False
-INFO:root:accelerator: <accelerate.accelerator.Accelerator object at 0x7f430e28a390>
-INFO:root:result_dir: smoke_output/AmazonReviews2023_Industrial_and_Scientific/TokenModel_Seq-20_MultiHeadVQVAE
-INFO:root:[TOKENIZER] Loading tokenizer config
-INFO:root:metadata: sentence
-INFO:root:sent_emb_model: sentence-t5-base
-INFO:root:sent_emb_batch_size: 512
-INFO:root:sent_emb_dim: 768
-INFO:root:sent_emb_pca: 128
-INFO:root:sem_ids_dir: sem_ids
-INFO:root:sem_ids_path: None
-INFO:root:vq_n_codebooks: 4
-INFO:root:vq_codebook_size: 256
-INFO:root:vqvae_optimizer: AdamW
-INFO:root:vqvae_hidden_sizes: [512, 256]
-INFO:root:vqvae_e_dim: 32
-INFO:root:vqvae_dropout: 0.0
-INFO:root:vqvae_lr: 0.001
-INFO:root:vqvae_l2: 1e-4
-INFO:root:vqvae_batch_size: 2048
-INFO:root:vqvae_epoch: 2
-INFO:root:vqvae_verbose: 1
-INFO:root:vqvae_beta: 0.25
-INFO:root:vqvae_sk_epsilon: 0.003
-INFO:root:vqvae_sk_iters: 10
-INFO:root:vqvae_quant_weight: 1.0
-INFO:root:vqvae_bn: False
-INFO:root:kmeans_init: True
-INFO:root:kmeans_iters: 5
-INFO:root:vqvae_save_method: collision
-INFO:root:sid_modality: text_image
-INFO:root:visual_feat_tag: fake-g2
-INFO:root:[DATASET] Amazon Reviews 2023 for category: Industrial_and_Scientific
-INFO:root:[DATASET] Loading id mapping from smoke_cache/AmazonReviews2023/Industrial_and_Scientific/processed/id_mapping.json
-INFO:root:[DATASET] Metadata has been processed...
-INFO:root:[DATASET] Loading merged dataset from smoke_cache/AmazonReviews2023/Industrial_and_Scientific/processed/all_item_seqs.json
-INFO:root:Using 50985 users for training
-INFO:root:[Dataset] AmazonReviews2023
-	Number of users: 50986
-	Number of items: 25849
-	Number of interactions: 412947
-	Average item sequence length: 8.099223316204448
-INFO:root:smoke_output/AmazonReviews2023_Industrial_and_Scientific/TokenModel_Seq-20_MultiHeadVQVAE/sem_ids/smoke_sid.sem_ids not found. Generating semantic IDs...
-INFO:root:[TOKENIZER] Loading sentence embeddings from smoke_cache/AmazonReviews2023/Industrial_and_Scientific/processed/sentence-t5-base.sent_emb...
-INFO:root:[TOKENIZER] Loading visual embeddings from smoke_cache/AmazonReviews2023/Industrial_and_Scientific/processed/fake-g2.global.npy...
-INFO:root:[TOKENIZER] Text+image embeddings: (25848, 800)
-INFO:root:[TOKENIZER] Applying PCA to sentence embeddings...
-INFO:root:[TOKENIZER] Sentence embeddings shape: (25848, 128)
-INFO:root:[TOKENIZER] Items for training: 25754 of 25848
-INFO:root:[TOKENIZER] Semantic IDs not found. Training VQ-VAE model...
-INFO:root:MultiHeadVQVAE(
-  (encoder): MLPLayers(
-    (mlp_layers): Sequential(
-      (0): Dropout(p=0.0, inplace=False)
-      (1): Linear(in_features=128, out_features=512, bias=True)
-      (2): ReLU()
-      (3): Dropout(p=0.0, inplace=False)
-      (4): Linear(in_features=512, out_features=256, bias=True)
-      (5): ReLU()
-      (6): Dropout(p=0.0, inplace=False)
-      (7): Linear(in_features=256, out_features=128, bias=True)
-    )
-  )
-  (vq): MultiVectorQuantizer(
-    (vq_layers): ModuleList(
-      (0-3): 4 x VectorQuantizer(
-        (embedding): Embedding(256, 32)
-      )
-    )
-  )
-  (decoder): MLPLayers(
-    (mlp_layers): Sequential(
-      (0): Dropout(p=0.0, inplace=False)
-      (1): Linear(in_features=128, out_features=256, bias=True)
-      (2): ReLU()
-      (3): Dropout(p=0.0, inplace=False)
-      (4): Linear(in_features=256, out_features=512, bias=True)
-      (5): ReLU()
-      (6): Dropout(p=0.0, inplace=False)
-      (7): Linear(in_features=512, out_features=128, bias=True)
-    )
-  )
-)
-INFO:root:[TOKENIZER] Training MultiVQ-VAE model...
-  0%|          | 0/2 [00:00<?, ?it/s]INFO:root:[TOKENIZER] VQ-VAE training
-	Epoch [1/2]
-	  Training loss: 14.041760087013245
-	  Unused codebook:313.2307692307692
-	  Recosntruction loss: 12.897435247898102
-	  Quantization loss: 1.144324816763401
-	  Collision rate: 0.001320183272501359
-
- 50%|█████     | 1/2 [08:40<08:40, 520.88s/it]INFO:root:[TOKENIZER] VQ-VAE training
-	Epoch [2/2]
-	  Training loss: 16.152652978897095
-	  Unused codebook:140.15384615384616
-	  Recosntruction loss: 12.186355650424957
-	  Quantization loss: 3.9662975519895554
-	  Collision rate: 0.0010483808340451969
-
-100%|██████████| 2/2 [16:46<00:00, 500.21s/it]100%|██████████| 2/2 [16:46<00:00, 503.32s/it]
-INFO:root:[TOKENIZER] VQ-VAE training complete.
-INFO:root:Best Epoch: 2 Best Collision Rate: 0.0010483808340451969 Best Loss: 16.152652978897095
-  0%|          | 0/13 [00:00<?, ?it/s]  8%|▊         | 1/13 [00:08<01:43,  8.59s/it] 15%|█▌        | 2/13 [00:16<01:30,  8.25s/it] 23%|██▎       | 3/13 [00:23<01:16,  7.68s/it] 31%|███       | 4/13 [00:31<01:09,  7.69s/it] 38%|███▊      | 5/13 [00:39<01:02,  7.84s/it] 46%|████▌     | 6/13 [00:47<00:54,  7.79s/it] 54%|█████▍    | 7/13 [00:54<00:46,  7.76s/it] 62%|██████▏   | 8/13 [01:02<00:38,  7.68s/it] 69%|██████▉   | 9/13 [01:09<00:30,  7.59s/it] 77%|███████▋  | 10/13 [01:17<00:23,  7.69s/it] 85%|████████▍ | 11/13 [01:25<00:15,  7.75s/it] 92%|█████████▏| 12/13 [01:33<00:07,  7.83s/it]100%|██████████| 13/13 [01:41<00:00,  7.82s/it]100%|██████████| 13/13 [01:41<00:00,  7.80s/it]
-INFO:root:[TOKENIZER] Collision rate: 0.0010445682451253482
-INFO:root:[TOKENIZER] Collision rate: 0.0
-INFO:root:All indices number: 25848
-INFO:root:Max number of conflicts: 1
-INFO:root:Collision Rate :0.0
-INFO:root:[TOKENIZER] Saving semantic IDs to smoke_output/AmazonReviews2023_Industrial_and_Scientific/TokenModel_Seq-20_MultiHeadVQVAE/sem_ids/smoke_sid.sem_ids...
-INFO:root:[TOKENIZER] Loading semantic IDs from smoke_output/AmazonReviews2023_Industrial_and_Scientific/TokenModel_Seq-20_MultiHeadVQVAE/sem_ids/smoke_sid.sem_ids...
