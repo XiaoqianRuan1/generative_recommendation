@@ -1,198 +1,0 @@
-/u/xruan3/envs/llada-rec/lib/python3.11/site-packages/accelerate/accelerator.py:530: UserWarning: `log_with=tensorboard` was passed but no supported trackers are currently installed.
-  warnings.warn(f"`log_with={log_with}` was passed but no supported trackers are currently installed.")
-INFO:root:dataset: AmazonReviews2023
-INFO:root:model: MMLLaDARec
-INFO:root:num_proc: 1
-INFO:root:cache_dir: smoke_cache/
-INFO:root:log_dir: logs/
-INFO:root:base_result_dir: smoke_output/
-INFO:root:tensorboard_log_dir: tensorboard/
-INFO:root:ckpt_dir: ckpts/
-INFO:root:run_id: genrec_default
-INFO:root:rand_seed: 2024
-INFO:root:reproducibility: True
-INFO:root:run_time: smoke_mm2
-INFO:root:max_users: 300
-INFO:root:train_batch_size: 64
-INFO:root:eval_batch_size: 64
-INFO:root:test_batch_size: 8
-INFO:root:lr: 0.003
-INFO:root:weight_decay: 0.05
-INFO:root:warmup_ratio: 0.1
-INFO:root:steps: None
-INFO:root:epochs: 2
-INFO:root:max_grad_norm: 1.0
-INFO:root:eval_interval: 1
-INFO:root:patience: 20
-INFO:root:val_topk: [1]
-INFO:root:val_metric: ndcg@1
-INFO:root:topk: [1, 5, 10]
-INFO:root:metrics: ['ndcg', 'recall']
-INFO:root:category: Industrial_and_Scientific
-INFO:root:metadata: sentence
-INFO:root:split: last_out
-INFO:root:kcore: 5core
-INFO:root:tokenizer_name: MultiHeadVQVAE
-INFO:root:max_item_seq_len: 20
-INFO:root:dropout_rate: 0.1
-INFO:root:activation_type: silu
-INFO:root:bias_for_layer_norm: False
-INFO:root:block_type: llama
-INFO:root:d_model: 64
-INFO:root:mlp_ratio: 4
-INFO:root:init_fn: mitchell
-INFO:root:layer_norm_type: rms
-INFO:root:n_heads: 4
-INFO:root:n_kv_heads: 4
-INFO:root:n_layers: 1
-INFO:root:rope: False
-INFO:root:rope_theta: 500000.0
-INFO:root:weight_tying: False
-INFO:root:his_mask_w: 1
-INFO:root:gen_steps: 4
-INFO:root:val_num_beams: 1
-INFO:root:num_beams: 10
-INFO:root:temperature: 1.0
-INFO:root:mm_condition: True
-INFO:root:mm_use_visual: True
-INFO:root:visual_feat_tag: fake-g2
-INFO:root:mm_hidden: 64
-INFO:root:mm_heads: 4
-INFO:root:mm_dropout: 0.1
-INFO:root:visual_adapter: True
-INFO:root:visual_adapter_layers: 2
-INFO:root:visual_patch_pos_emb: True
-INFO:root:mm_fusion: xattn
-INFO:root:visual_schedule: power
-INFO:root:visual_gamma: 2.0
-INFO:root:his_visual_ratio: full
-INFO:root:fusion_zero_init: True
-INFO:root:mm_amp: True
-INFO:root:mm_checkpoint: True
-INFO:root:sem_ids_path: smoke_sid.sem_ids
-INFO:root:run_local_time: Dec-19-2026_00-17
-INFO:root:device: cpu
-INFO:root:use_ddp: False
-INFO:root:accelerator: <accelerate.accelerator.Accelerator object at 0x7f8f017315d0>
-INFO:root:result_dir: smoke_output/AmazonReviews2023_Industrial_and_Scientific/MMLLaDARec_Seq-20_MultiHeadVQVAE
-INFO:root:[DATASET] Amazon Reviews 2023 for category: Industrial_and_Scientific
-INFO:root:[DATASET] Loading id mapping from smoke_cache/AmazonReviews2023/Industrial_and_Scientific/processed/id_mapping.json
-INFO:root:[DATASET] Metadata has been processed...
-INFO:root:[DATASET] Loading merged dataset from smoke_cache/AmazonReviews2023/Industrial_and_Scientific/processed/all_item_seqs.json
-INFO:root:[Dataset] AmazonReviews2023
-	Number of users: 50986
-	Number of items: 25849
-	Number of interactions: 412947
-	Average item sequence length: 8.099223316204448
-INFO:root:Using 300 users for training
-INFO:root:[TOKENIZER] Loading tokenizer config
-INFO:root:metadata: sentence
-INFO:root:sent_emb_model: sentence-t5-base
-INFO:root:sent_emb_batch_size: 512
-INFO:root:sent_emb_dim: 768
-INFO:root:sent_emb_pca: 128
-INFO:root:sem_ids_dir: sem_ids
-INFO:root:sem_ids_path: smoke_sid.sem_ids
-INFO:root:vq_n_codebooks: 4
-INFO:root:vq_codebook_size: 256
-INFO:root:vqvae_optimizer: AdamW
-INFO:root:vqvae_hidden_sizes: [512, 256]
-INFO:root:vqvae_e_dim: 32
-INFO:root:vqvae_dropout: 0.0
-INFO:root:vqvae_lr: 0.001
-INFO:root:vqvae_l2: 1e-4
-INFO:root:vqvae_batch_size: 2048
-INFO:root:vqvae_epoch: 10000
-INFO:root:vqvae_verbose: 50
-INFO:root:vqvae_beta: 0.25
-INFO:root:vqvae_sk_epsilon: 0.003
-INFO:root:vqvae_sk_iters: 10
-INFO:root:vqvae_quant_weight: 1.0
-INFO:root:vqvae_bn: False
-INFO:root:kmeans_init: True
-INFO:root:kmeans_iters: 100
-INFO:root:vqvae_save_method: collision
-INFO:root:sid_modality: text
-INFO:root:visual_feat_tag: fake-g2
-INFO:root:[TOKENIZER] Loading semantic IDs from smoke_output/AmazonReviews2023_Industrial_and_Scientific/TokenModel_Seq-20_MultiHeadVQVAE/sem_ids/smoke_sid.sem_ids...
-Tokenizing train set:   0%|          | 0/300 [00:00<?, ? examples/s]Tokenizing train set:  38%|███▊      | 114/300 [00:00<00:00, 1121.90 examples/s]Tokenizing train set:  79%|███████▉  | 237/300 [00:00<00:00, 1177.46 examples/s]Tokenizing train set: 100%|██████████| 300/300 [00:00<00:00, 1152.60 examples/s]
-Tokenizing val set:   0%|          | 0/300 [00:00<?, ? examples/s]Tokenizing val set:  43%|████▎     | 129/300 [00:00<00:00, 1277.59 examples/s]Tokenizing val set:  86%|████████▋ | 259/300 [00:00<00:00, 1284.39 examples/s]Tokenizing val set: 100%|██████████| 300/300 [00:00<00:00, 1270.43 examples/s]
-Tokenizing test set:   0%|          | 0/300 [00:00<?, ? examples/s]Tokenizing test set:  44%|████▎     | 131/300 [00:00<00:00, 1285.30 examples/s]Tokenizing test set:  90%|█████████ | 271/300 [00:00<00:00, 1345.22 examples/s]Tokenizing test set: 100%|██████████| 300/300 [00:00<00:00, 1331.40 examples/s]
-INFO:root:Tokenized train set: 2814
-INFO:root:Tokenized val set: 300
-INFO:root:Tokenized test set: 300
-INFO:root:train dataset size: 2814
-INFO:root:val dataset size: 300
-INFO:root:test dataset size: 300
-INFO:root:scale logits by temperature: 1.0
-INFO:root:using num beams: 1 for validation
-INFO:root:[MM] text features (25849, 768) from smoke_cache/AmazonReviews2023/Industrial_and_Scientific/processed/sentence-t5-base.sent_emb
-INFO:root:[MM] patch features (25849, 4, 32) (fake-g2), 25847/25848 items with image
-INFO:root:[MM] schedule=power gamma=2.0 fusion=xattn adapter=True his_visual_ratio=full
-INFO:root:MMLLaDARec(
-  (llada): LLaDAModelLM(
-    (model): LLaDAModel(
-      (transformer): ModuleDict(
-        (wte): Embedding(1027, 64)
-        (emb_drop): Dropout(p=0.1, inplace=False)
-        (ln_f): RMSLayerNorm()
-        (blocks): ModuleList(
-          (0): LLaDALlamaBlock(
-            (dropout): Dropout(p=0.1, inplace=False)
-            (act): SiLU()
-            (attn_out): Linear(in_features=64, out_features=64, bias=False)
-            (ff_out): Linear(in_features=256, out_features=64, bias=False)
-            (attn_norm): RMSLayerNorm()
-            (ff_norm): RMSLayerNorm()
-            (q_proj): Linear(in_features=64, out_features=64, bias=False)
-            (k_proj): Linear(in_features=64, out_features=64, bias=False)
-            (v_proj): Linear(in_features=64, out_features=64, bias=False)
-            (ff_proj): Linear(in_features=64, out_features=256, bias=False)
-            (up_proj): Linear(in_features=64, out_features=256, bias=False)
-          )
-        )
-        (wpe): Embedding(84, 64)
-        (ff_out): Linear(in_features=64, out_features=1027, bias=False)
-      )
-    )
-  )
-  (item_pos_emb): Embedding(21, 64)
-  (loss_fct): CrossEntropyLoss()
-  (mm_fusion): MultimodalFusion(
-    (text_projection): Linear(in_features=768, out_features=64, bias=True)
-    (visual_projection): Linear(in_features=32, out_features=64, bias=True)
-    (visual_adapter): TransformerEncoder(
-      (layers): ModuleList(
-        (0-1): 2 x TransformerEncoderLayer(
-          (self_attn): MultiheadAttention(
-            (out_proj): NonDynamicallyQuantizableLinear(in_features=64, out_features=64, bias=True)
-          )
-          (linear1): Linear(in_features=64, out_features=256, bias=True)
-          (dropout): Dropout(p=0.1, inplace=False)
-          (linear2): Linear(in_features=256, out_features=64, bias=True)
-          (norm1): LayerNorm((64,), eps=1e-05, elementwise_affine=True)
-          (norm2): LayerNorm((64,), eps=1e-05, elementwise_affine=True)
-          (dropout1): Dropout(p=0.1, inplace=False)
-          (dropout2): Dropout(p=0.1, inplace=False)
-        )
-      )
-      (norm): LayerNorm((64,), eps=1e-05, elementwise_affine=True)
-    )
-    (cross_attention): MultiheadAttention(
-      (out_proj): NonDynamicallyQuantizableLinear(in_features=64, out_features=64, bias=True)
-    )
-    (layer_norm): LayerNorm((64,), eps=1e-05, elementwise_affine=True)
-    (fusion_projection): Linear(in_features=64, out_features=64, bias=True)
-  )
-)
-INFO:root:#Embedding parameters: 65728
-#Non-embedding parameters: 310784
-#Total trainable parameters: 376512
-
-INFO:root:Total steps: 88, warmup steps: 8
-INFO:root:Resumed from smoke_output/AmazonReviews2023_Industrial_and_Scientific/MMLLaDARec_Seq-20_MultiHeadVQVAE/ckpts/smoke_mm2.last.pth at epoch 2, best epoch 1 (0.0)
-INFO:root:Best epoch: 1, Best val score: 0.0
-INFO:root:Loaded best model checkpoint from smoke_output/AmazonReviews2023_Industrial_and_Scientific/MMLLaDARec_Seq-20_MultiHeadVQVAE/ckpts/smoke_mm2.pth
-Eval - test:   0%|          | 0/38 [00:00<?, ?it/s]Eval - test:   3%|▎         | 1/38 [00:00<00:03,  9.65it/s]Eval - test:   5%|▌         | 2/38 [00:00<00:03,  9.34it/s]Eval - test:   8%|▊         | 3/38 [00:00<00:03,  9.21it/s]Eval - test:  13%|█▎        | 5/38 [00:00<00:03,  9.07it/s]Eval - test:  16%|█▌        | 6/38 [00:00<00:03,  8.50it/s]Eval - test:  18%|█▊        | 7/38 [00:00<00:03,  7.98it/s]Eval - test:  21%|██        | 8/38 [00:00<00:03,  7.77it/s]Eval - test:  24%|██▎       | 9/38 [00:01<00:03,  7.84it/s]Eval - test:  26%|██▋       | 10/38 [00:01<00:03,  7.51it/s]Eval - test:  29%|██▉       | 11/38 [00:01<00:03,  7.37it/s]Eval - test:  32%|███▏      | 12/38 [00:01<00:03,  7.01it/s]Eval - test:  34%|███▍      | 13/38 [00:01<00:03,  7.00it/s]Eval - test:  37%|███▋      | 14/38 [00:01<00:03,  6.68it/s]Eval - test:  39%|███▉      | 15/38 [00:01<00:03,  6.64it/s]Eval - test:  42%|████▏     | 16/38 [00:02<00:03,  6.66it/s]Eval - test:  45%|████▍     | 17/38 [00:02<00:03,  6.81it/s]Eval - test:  47%|████▋     | 18/38 [00:02<00:02,  6.81it/s]Eval - test:  50%|█████     | 19/38 [00:02<00:02,  6.94it/s]Eval - test:  53%|█████▎    | 20/38 [00:02<00:02,  7.01it/s]Eval - test:  55%|█████▌    | 21/38 [00:02<00:02,  7.01it/s]Eval - test:  58%|█████▊    | 22/38 [00:02<00:02,  7.14it/s]Eval - test:  61%|██████    | 23/38 [00:03<00:02,  7.18it/s]Eval - test:  63%|██████▎   | 24/38 [00:03<00:01,  7.33it/s]Eval - test:  66%|██████▌   | 25/38 [00:03<00:01,  7.61it/s]Eval - test:  68%|██████▊   | 26/38 [00:03<00:01,  6.65it/s]Eval - test:  71%|███████   | 27/38 [00:03<00:01,  6.63it/s]Eval - test:  74%|███████▎  | 28/38 [00:03<00:01,  7.14it/s]Eval - test:  76%|███████▋  | 29/38 [00:03<00:01,  7.27it/s]Eval - test:  79%|███████▉  | 30/38 [00:04<00:01,  7.82it/s]Eval - test:  82%|████████▏ | 31/38 [00:04<00:00,  8.07it/s]Eval - test:  84%|████████▍ | 32/38 [00:04<00:00,  8.34it/s]Eval - test:  89%|████████▉ | 34/38 [00:04<00:00,  8.94it/s]Eval - test:  92%|█████████▏| 35/38 [00:04<00:00,  8.86it/s]Eval - test:  97%|█████████▋| 37/38 [00:04<00:00,  9.00it/s]Eval - test: 100%|██████████| 38/38 [00:04<00:00,  7.76it/s]
-INFO:root:Test Results: OrderedDict([('ndcg@1', 0.0), ('ndcg@5', 0.0), ('ndcg@10', 0.0), ('recall@1', 0.0), ('recall@5', 0.0), ('recall@10', 0.0)])
-INFO:accelerate.accelerator:Deep copying the `Accelerator` object, note that this will point to the same original object.
